@@ -11,10 +11,11 @@ def rot_x(x, y, z, angulo):
         z: coordenada en el eje Z del vector.
         angulo: ángulo de rotación en grados.
 
+        Theta = Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
+
     Returns:
         R @ p: vector rotado como array de 3 elementos.
     '''
-    # Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
     theta = np.radians(angulo)
     R = np.array([
         [1, 0, 0],
@@ -34,10 +35,12 @@ def rot_y(x, y, z, angulo):
         z: coordenada en el eje Z del vector.
         angulo: ángulo de rotación en grados.
 
+        Theta = Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
+
     Returns:
         R @ p: vector rotado como array de 3 elementos.
+
     '''
-    # Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
     theta = np.radians(angulo)
     R = np.array([
         [np.cos(theta), 0, np.sin(theta)],
@@ -56,11 +59,14 @@ def rot_z(x, y, z, angulo):
         y: coordenada en el eje Y del vector.
         z: coordenada en el eje Z del vector.
         angulo: ángulo de rotación en grados.
+        
+        Theta = Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
 
     Returns:
         R @ p: vector rotado como array de 3 elementos.
+
+         
     '''
-    # Convertir grados a radianes usando np.radians. Lo mismo que angulo * np.pi / 180
     theta = np.radians(angulo)
     R = np.array([
         [np.cos(theta), -np.sin(theta), 0],
@@ -92,17 +98,21 @@ def rotar(x, y, z, angulo, eje):
         return rot_y(x, y, z, angulo)
     elif eje == 'z':
         return rot_z(x, y, z, angulo)
+    
+    def main():
+        '''
+    Descripcion
 
-def main():
+    El usuario ingresa las coordenadas del vector, el ángulo de rotación y el eje de rotación.
+    rotacion llama a la función rotar y muestra el vector rotado.
+    '''
     try:
-        # El usuario tiene que ingresar los valores
         x = float(input("Ingrese la cordinada x: "))
         y = float(input("Ingrese la cordinada y: "))
         z = float(input("Ingrese la cordinada z: "))
         angulo = float(input("Ingresa el ángulo de rotación en grados: "))
         eje = input("engrese el eje de la rotacion (x, y, o z): ")
 
-        # Llamar a la función rotar
         rotatado = rotar(x, y, z, angulo, eje)
 
         print("\nVector rotado:", rotatado)
